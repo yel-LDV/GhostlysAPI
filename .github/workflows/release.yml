@@ -1,0 +1,62 @@
+name: Build and publish release
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+
+      - name: Compile and test
+        run: >-
+          gradle --no-daemon build
+          -Pversion="${{ github.event.release.tag_name || '0.1.0-SNAPSHOT' }}"
+
+      - name: Upload API JAR artifact
+        if: github.event_name == 'release' && github.event.action == 'published'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghostly-api-release
+          path: build/libs/ghostly-api-${{ github.event.release.tag_name }}.jar
+          if-no-files-found: error
+
+  publish-release:
+    if: github.event_name == 'release' && github.event.action == 'published'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download API JAR artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ghostly-api-release
+          path: build/libs
+
+      - name: Attach API JAR to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/ghostly-api-${{ github.event.release.tag_name }}.jar
+          fail_on_unmatched_files: true
