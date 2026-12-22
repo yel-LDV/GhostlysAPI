@@ -7,36 +7,47 @@ estar instalado y proporcionar la implementación en el servidor.
 
 ## Requisitos y compilación
 
-- JDK 17 o superior para ejecutar Gradle; el JAR se compila con compatibilidad de bytecode
-  Java 8.
-- Gradle 8.12. Este repositorio no incluye Gradle Wrapper.
+- JDK 17 o superior para ejecutar Gradle; el Gradle Wrapper fija la versión 8.12.
+- El JAR se compila con compatibilidad de bytecode Java 8.
 - La API de Spigot se resuelve desde el repositorio oficial de snapshots; por defecto se usa
   `1.8.8-R0.1-SNAPSHOT`.
 
 ```bash
-gradle build
+./gradlew build
 ```
 
 El artefacto se genera en `build/libs/ghostly-api-0.1.0-SNAPSHOT.jar`. Para compilar con otra
 versión de Spigot o cambiar la versión del artefacto:
 
 ```bash
-gradle build -PspigotLegacyVersion=1.8.8-R0.1-SNAPSHOT -Pversion=1.2.0
+./gradlew build -PspigotLegacyVersion=1.8.8-R0.1-SNAPSHOT -Pversion=1.2.0
 ```
 
-El workflow de GitHub Actions compila en cada push y pull request. Al publicar un GitHub
-Release, compila usando el nombre de su tag como versión y adjunta el JAR a ese Release.
+El workflow de GitHub Actions compila en cada push y pull request. Después de cada push a la
+rama predeterminada, si la compilación termina correctamente, publica automáticamente un
+Release con un tag `v0.1.<número-de-ejecución>` y adjunta el JAR compilado
+(`ghostly-api-0.1.<número-de-ejecución>.jar`). Puedes descargar una versión concreta desde
+**Releases** y usar ese JAR como dependencia de compilación.
 
 ## Añadir la API a un plugin
 
-Descarga el JAR desde **Releases** y colócalo en el directorio `libs` de tu plugin. Decláralo
-como dependencia de compilación, no como dependencia que se empaquete dentro del plugin:
+La forma recomendada es resolver la API desde JitPack. Añade el repositorio y la dependencia
+de compilación usando una versión que exista como tag; el workflow crea tags `v0.1.<n>` al
+compilar correctamente la rama predeterminada:
 
 ```groovy
+repositories {
+    maven { url = 'https://jitpack.io' }
+}
+
 dependencies {
-    compileOnly files('libs/ghostly-api-<version>.jar')
+    compileOnly 'com.github.yel-LDV:GhostlysAPI:v0.1.123'
 }
 ```
+
+Reemplaza `123` por el número de ejecución de una versión publicada. JitPack compilará el tag
+la primera vez que se solicite. También puedes descargar el JAR desde **Releases** y usarlo
+localmente con `compileOnly files('libs/ghostly-api-<version>.jar')`.
 
 Configura también la dependencia de tu plugin respecto al plugin que implementa Ghostly
 (`depend` si es obligatorio o `softdepend` si es opcional; usa el nombre exacto de su

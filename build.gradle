@@ -1,8 +1,9 @@
 plugins {
     id 'java-library'
+    id 'maven-publish'
 }
 
-group = 'mx.angelDL_.ghostly'
+group = 'com.github.yel-LDV'
 version = providers.gradleProperty('version').getOrElse('0.1.0-SNAPSHOT')
 
 base {
@@ -34,4 +35,13 @@ dependencies {
     compileOnly "org.spigotmc:spigot-api:${spigotLegacyVersion}" // Solo para las clases de eventos.
     compileOnly 'org.jetbrains:annotations:24.1.0'
     testImplementation "org.spigotmc:spigot-api:${spigotLegacyVersion}"
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'GhostlysAPI'
+        }
+    }
 }
