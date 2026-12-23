@@ -5,6 +5,24 @@ vanish, almacenamiento y actores virtuales de replay con Ghostly. Es una **libre
 integración**, no una API HTTP ni un plugin que funcione por sí solo: el plugin Ghostly debe
 estar instalado y proporcionar la implementación en el servidor.
 
+Repositorio oficial: [github.com/yel-LDV/GhostlysAPI](https://github.com/yel-LDV/GhostlysAPI).
+
+## Capturas
+
+Estas imágenes muestran el aspecto translúcido del resultado `GHOST` en el cliente.
+
+**Figura translúcida con la etiqueta del jugador visible.**
+
+![Figura translúcida con la etiqueta del jugador visible](imgs/Captura%20de%20pantalla_20261221_044416.png)
+
+**Un jugador visible junto a una figura renderizada de forma translúcida.**
+
+![Un jugador visible junto a una figura translúcida](imgs/Captura%20de%20pantalla_20261221_044431.png)
+
+**Dos figuras translúcidas visibles al mismo tiempo.**
+
+![Dos figuras translúcidas con el entorno visible a través de sus modelos](imgs/Captura%20de%20pantalla_20261221_044444.png)
+
 ## Requisitos y compilación
 
 - JDK 17 o superior para ejecutar Gradle; el Gradle Wrapper fija la versión 8.12.
