@@ -23,6 +23,13 @@ public interface PlatformAdapter {
     void runAsync(Object plugin, Runnable task);
     int runTaskTimer(Object plugin, Runnable task, long delayTicks, long periodTicks);
     int runTaskTimerAsync(Object plugin, Runnable task, long delayTicks, long periodTicks);
+    default boolean supportsEntitySchedulers() { return false; }
+    default void refreshPlayerState(UUID playerId) { }
+    default void forgetPlayerState(UUID playerId) { }
+    default void runEntityTask(Object plugin, UUID playerId, Runnable task) { runSync(plugin, task); }
+    default int runEntityTaskTimer(Object plugin, UUID playerId, Runnable task, long delayTicks, long periodTicks) {
+        return runTaskTimer(plugin, task, delayTicks, periodTicks);
+    }
     void cancelTask(int taskId);
     Collection<UUID> getOnlinePlayerIds();
     int getEntityId(UUID playerId);
